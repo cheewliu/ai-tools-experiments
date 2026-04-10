@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Report Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <span class="tool-label">// dev tool</span>
+        <span class="badge">✦ Analyzed by Claude AI</span>
+      </div>
+      <h1>Test Report Analyzer</h1>
+      <p class="subtitle">Upload a CSV test report and get an instant AI-powered breakdown of failures, root causes, and recommendations.</p>
+    </header>
+
+    <section class="api-key-section">
+      <label class="api-key-label" for="apiKeyInput">Anthropic API Key</label>
+      <div class="api-key-row">
+        <input
+          type="password"
+          id="apiKeyInput"
+          class="api-key-input"
+          placeholder="sk-ant-..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button class="toggle-key-btn" id="toggleKeyBtn" aria-label="Show/hide key">👁</button>
+      </div>
+      <p class="api-key-note">Your API key is never stored or sent anywhere except directly to Anthropic.</p>
+    </section>
+
+    <section class="upload-section" id="uploadSection">
+      <label class="upload-label" for="csvInput">
+        <div class="upload-icon">⬆</div>
+        <div class="upload-text">
+          <span class="upload-primary">Drop your CSV file here</span>
+          <span class="upload-secondary">or click to browse</span>
+        </div>
+        <input type="file" id="csvInput" accept=".csv" hidden />
+      </label>
+      <div class="file-info" id="fileInfo"></div>
+      <button class="analyze-btn" id="analyzeBtn" disabled>Analyze Report</button>
+    </section>
+
+    <section class="loading-section" id="loadingSection" hidden>
+      <div class="spinner"></div>
+      <p class="loading-text">Claude is analyzing your test report<span class="dots"></span></p>
+      <p class="loading-sub">Identifying patterns, root causes, and recommendations</p>
+    </section>
+
+    <section class="results-section" id="resultsSection" hidden>
+      <div class="results-header">
+        <span class="results-title">Analysis Report</span>
+        <span class="badge">✦ Analyzed by Claude AI</span>
+      </div>
+
+      <div class="result-card" id="summaryCard">
+        <div class="card-label">01 — SUMMARY</div>
+        <div class="card-content" id="summaryContent"></div>
+      </div>
+
+      <div class="result-card" id="failuresCard">
+        <div class="card-label">02 — TOP FAILURE PATTERNS</div>
+        <div class="card-content" id="failuresContent"></div>
+      </div>
+
+      <div class="result-card" id="rootCausesCard">
+        <div class="card-label">03 — LIKELY ROOT CAUSES</div>
+        <div class="card-content" id="rootCausesContent"></div>
+      </div>
+
+      <div class="result-card" id="recommendationsCard">
+        <div class="card-label">04 — RECOMMENDATIONS</div>
+        <div class="card-content" id="recommendationsContent"></div>
+      </div>
+
+      <button class="reset-btn" id="resetBtn">Analyze Another Report</button>
+    </section>
+
+    <section class="error-section" id="errorSection" hidden>
+      <div class="error-icon">⚠</div>
+      <p class="error-text" id="errorText"></p>
+      <button class="reset-btn" id="errorResetBtn">Try Again</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
